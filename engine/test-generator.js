@@ -232,14 +232,25 @@ function generateExam(subjectId, opts) {
 
   var perTopic = Math.max(1, Math.ceil(maxQuestions / topicIds.length));
   var all = [];
+  var byTopic = [];
   topicIds.forEach(function (tid) {
     var islands = CURRICULUM.filter(function (i) { return i.topicId === tid; });
     var qs = generateTopicTest(tid, islands, { maxQuestions: perTopic + 2, difficulty: difficulty });
     qs.forEach(function (q) { q.topicId = tid; q.topicName = topicNames[tid] || tid; });
-    all = all.concat(qs);
+    shuffle(qs);
+    byTopic.push(qs);
   });
+  // Pick round-robin across topics so EVERY mastered topic is represented (a plain
+  // shuffle-then-slice could drop whole topics, e.g. Algebra), then shuffle the order.
+  var round = 0, picked = true;
+  while (all.length < maxQuestions && picked) {
+    picked = false;
+    for (var t = 0; t < byTopic.length && all.length < maxQuestions; t++) {
+      if (round < byTopic[t].length) { all.push(byTopic[t][round]); picked = true; }
+    }
+    round++;
+  }
   shuffle(all);
-  if (all.length > maxQuestions) all = all.slice(0, maxQuestions);
   return all;
 }
 
