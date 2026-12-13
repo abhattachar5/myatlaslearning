@@ -267,7 +267,7 @@
     initTheme();
     requireAuth();
 
-    var SUBJECT_LABELS = { math: 'Mathematics', english: 'English', science: 'Science', history: 'History', geography: 'Geography' };
+    var SUBJECT_LABELS = { math: 'Mathematics', english: 'English', science: 'Science', history: 'History', geography: 'Geography', computing: 'Computing' };
 
     var params = new URLSearchParams(location.search);
     var aid = params.get('aid');
@@ -740,12 +740,12 @@
     function showMockPicker() {
       var u = (typeof getUser === 'function') ? getUser() : null;
       var year = (u && u.year) || 'Year 7';
-      var subs = ['math', 'english', 'science', 'history', 'geography'];
+      var subs = ['math', 'english', 'science', 'history', 'geography', 'computing'];
       var avail = subs.filter(function (s) {
         if (s === 'english') return (Atlas.yearPassages(year) || []).length > 0;
         return (Atlas.yearTopics(s, year) || []).some(function (t) { return t.hasContent !== false; });
       });
-      var emojis = { math: '📐', english: '✍️', science: '🔬', history: '📜', geography: '🌍' };
+      var emojis = { math: '📐', english: '✍️', science: '🔬', history: '📜', geography: '🌍', computing: '💻' };
       var grid = document.getElementById('pick-grid');
       grid.innerHTML = avail.map(function (s) {
         return '<button class="btn btn-secondary" style="padding:16px 12px;font-weight:700;height:auto" onclick="location.href=\'exam.html?mock=1&subject=' + s + '\'">' +

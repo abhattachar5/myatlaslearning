@@ -109,14 +109,14 @@ const subjectId = (function () {
   const isl = topic ? CURRICULUM.filter(function (i) { return i.topicId === topic.id; }) : [];
   if (isl.length && isl[0].subjectId) return isl[0].subjectId;
   const c = (topic && topic.id ? topic.id.charAt(0) : 'm');
-  return { e: 'english', s: 'science', h: 'history', g: 'geography' }[c] || 'math';
+  return { e: 'english', s: 'science', h: 'history', g: 'geography', c: 'computing' }[c] || 'math';
 })();
 const isEnglishTopic = subjectId === 'english';
 const isScienceTopic = subjectId === 'science';
 const isHistoryTopic = subjectId === 'history';
 const isGeographyTopic = subjectId === 'geography';
-const topicColor = { english: '#f59e0b', science: '#6366f1', history: '#a855f7', geography: '#0d9488', math: '#3b82f6' }[subjectId];
-const topicSubject = { english: 'English', science: 'Science', history: 'History', geography: 'Geography', math: 'Mathematics' }[subjectId];
+const topicColor = { english: '#f59e0b', science: '#6366f1', history: '#a855f7', geography: '#0d9488', computing: '#0ea5e9', math: '#3b82f6' }[subjectId];
+const topicSubject = { english: 'English', science: 'Science', history: 'History', geography: 'Geography', computing: 'Computing', math: 'Mathematics' }[subjectId];
 const dashboardUrl = 'dashboard.html?subject=' + subjectId;
 
 if (!topic) {

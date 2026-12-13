@@ -45,7 +45,9 @@ var MANIFEST = (function () {
         ['content/y7/english/lessons/1.js','content/y7/english/lessons/2.js','content/y7/english/lessons/3.js',
          'content/y7/english/lessons/5.js','content/y7/english/lessons/6.js','content/y7/english/lessons/7.js',
          'content/y7/english/lessons/8.js'],
-        ['content/y7/english/writing.js']),                                  // WRITING_PROMPTS (writing-test.html)
+        ['content/y7/english/writing.js'],                                    // WRITING_PROMPTS (writing-test.html)
+        ['content/y7/computing/topics.js'],                                  // COMPUTING_TOPICS_Y7 + computing islands
+        nFiles('content/y7/computing/islands/t0', 1, 7)),
       _tests: ['content/y7/science/generators.js']                         // TEST_GENERATORS["island-N"]
     },
 

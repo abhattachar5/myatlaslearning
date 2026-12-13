@@ -225,10 +225,10 @@ const subjectId = (function () {
   const isl = (typeof CURRICULUM !== 'undefined') ? CURRICULUM.filter(function (i) { return i.topicId === topicId; }) : [];
   if (isl.length && isl[0].subjectId) return isl[0].subjectId;
   const c = (topicId ? topicId.charAt(0) : 'm');
-  return { e: 'english', s: 'science', h: 'history', g: 'geography' }[c] || 'math';
+  return { e: 'english', s: 'science', h: 'history', g: 'geography', c: 'computing' }[c] || 'math';
 })();
-const topicColor = { english: '#f59e0b', science: '#6366f1', history: '#a855f7', geography: '#0d9488', math: '#3b82f6' }[subjectId];
-const topicSubjectLabel = { english: 'English', science: 'Science', history: 'History', geography: 'Geography', math: 'Mathematics' }[subjectId];
+const topicColor = { english: '#f59e0b', science: '#6366f1', history: '#a855f7', geography: '#0d9488', computing: '#0ea5e9', math: '#3b82f6' }[subjectId];
+const topicSubjectLabel = { english: 'English', science: 'Science', history: 'History', geography: 'Geography', computing: 'Computing', math: 'Mathematics' }[subjectId];
 
 if (!topic) {
   alert('Topic not found');

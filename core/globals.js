@@ -144,7 +144,7 @@ var Atlas = (function () {
     var isl = (typeof CURRICULUM !== 'undefined') ? CURRICULUM.filter(function (i) { return i.topicId === topicId; }) : [];
     if (isl.length && isl[0].subjectId) return isl[0].subjectId;
     var c = topicId ? topicId.charAt(0) : 'm';
-    return { e: 'english', s: 'science', h: 'history', g: 'geography' }[c] || 'math';
+    return { e: 'english', s: 'science', h: 'history', g: 'geography', c: 'computing' }[c] || 'math';
   }
 
   function register(mod) {
@@ -233,7 +233,7 @@ var Atlas = (function () {
     // Flat list of every topic across all configured years × subjects.
     everyTopic: function () {
       var by = (typeof CONFIG !== 'undefined' && CONFIG.byYear) ? CONFIG.byYear : {};
-      var subs = (typeof CONFIG !== 'undefined' && CONFIG.subjects) ? CONFIG.subjects : ['math', 'english', 'science', 'history', 'geography'];
+      var subs = (typeof CONFIG !== 'undefined' && CONFIG.subjects) ? CONFIG.subjects : ['math', 'english', 'science', 'history', 'geography', 'computing'];
       var self = this, out = [];
       Object.keys(by).forEach(function (yr) {
         subs.forEach(function (s) { out = out.concat(self.yearTopics(s, yr)); });

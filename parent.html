@@ -610,8 +610,10 @@
         { id: 'english', label: 'English', emoji: '📖' },
         { id: 'science', label: 'Science', emoji: '🧪' },
         { id: 'history', label: 'History', emoji: '📜' },
-        { id: 'geography', label: 'Geography', emoji: '🌍' }
+        { id: 'geography', label: 'Geography', emoji: '🌍' },
+        { id: 'computing', label: 'Computing', emoji: '💻' }
       ];
+      subjects = subjects.filter(function (s) { return s.id !== 'computing' || (Atlas.yearTopics('computing', year) || []).length > 0; });
       var cards = subjects.map(function (s) { return _gsCard(s, year); }).join('');
       host.innerHTML = '<div class="card">' + head
         + '<p class="muted" style="margin:0 0 14px">' + sub + '</p>'
@@ -653,7 +655,7 @@
     var pbSubject = 'math', pbIslandSel = {};
     var PB_SUBJECTS = [
       { id: 'math', label: '📐 Mathematics' }, { id: 'english', label: '📖 English' },
-      { id: 'science', label: '🔬 Science' }, { id: 'history', label: '⚔️ History' }, { id: 'geography', label: '🗺️ Geography' }
+      { id: 'science', label: '🔬 Science' }, { id: 'history', label: '⚔️ History' }, { id: 'geography', label: '🗺️ Geography' }, { id: 'computing', label: '💻 Computing' }
     ];
     function topicsFor(sid) {
       // Year-aware via CONFIG.byYear — no per-year branch needed here.
@@ -672,7 +674,9 @@
       document.getElementById('assign-home').style.display = 'none';
       document.getElementById('practice-builder').style.display = '';
       pbIslandSel = {};
-      document.getElementById('pb-subjects').innerHTML = PB_SUBJECTS.map(function (s) {
+      document.getElementById('pb-subjects').innerHTML = PB_SUBJECTS.filter(function (s) {
+        return s.id !== 'computing' || topicsFor('computing').length > 0;   // computing only for years that have it
+      }).map(function (s) {
         return '<button class="btn ' + (s.id === pbSubject ? 'btn-primary' : 'btn-ghost') + '" data-sid="' + s.id + '" onclick="pbSelectSubject(\'' + s.id + '\')">' + s.label + '</button>';
       }).join('');
       pbSelectSubject(pbSubject);
