@@ -626,6 +626,7 @@
       atlasConfirm("Leave the exam? Your answers won't be saved and this attempt won't count.", function () {
         if (typeof timerId !== 'undefined' && timerId) { clearInterval(timerId); timerId = null; }
         if (typeof enTimerId !== 'undefined' && enTimerId) { clearInterval(enTimerId); enTimerId = null; }
+        if (typeof _mcqTimer !== 'undefined' && _mcqTimer) { clearInterval(_mcqTimer); _mcqTimer = null; }
         window.location.href = 'dashboard.html';
       }, { confirmText: 'Leave' });
     }
@@ -688,10 +689,24 @@
       }).join('');
 
       document.getElementById('en-submit').onclick = function () { atlasConfirm('Submit your answers?', submitMcqComp, { confirmText: 'Submit' }); };
-      document.getElementById('en-active').style.display = '';
-      _mcqStart = Date.now();
-      _mcqLeft = Math.min(30, Math.max(15, Math.round(_mcqQs.length * 1.5))) * 60;
-      _mcqTick(); _mcqTimer = setInterval(_mcqTick, 1000);
+      // Show the briefing first; the clock only starts when the student clicks start.
+      var mcqMins = Math.min(30, Math.max(15, Math.round(_mcqQs.length * 1.5)));
+      _mcqLeft = mcqMins * 60;
+      var brief = document.getElementById('en-brief');
+      document.getElementById('enbr-time').textContent = mcqMins + ':00';
+      document.getElementById('enbr-marks').textContent = _mcqQs.length;
+      var lbl = document.querySelector('#en-brief .br-stat:nth-child(2)'); if (lbl) { lbl.querySelector('.v').textContent = 'A'; }
+      var mk = document.querySelector('#en-brief .br-stat:nth-child(3) .l'); if (mk) mk.textContent = 'Questions';
+      var sub = document.querySelector('#en-brief .br-banner div:last-child'); if (sub) sub.textContent = 'A reading comprehension paper — multiple choice.';
+      var rules = document.querySelector('#en-brief .br-rules');
+      if (rules) rules.innerHTML = '<li>📖 <span>Read the passage and answer every question.</span></li><li>⏱️ <span>The clock auto-submits at 0:00 and starts when you press the button below.</span></li>';
+      brief.style.display = '';
+      document.getElementById('enbr-start').onclick = function () {
+        brief.style.display = 'none';
+        document.getElementById('en-active').style.display = '';
+        _mcqStart = Date.now();
+        _mcqTick(); _mcqTimer = setInterval(_mcqTick, 1000);
+      };
     }
     function submitMcqComp() {
       if (_examSubmitted) return; _examSubmitted = true;   // DEF-008
