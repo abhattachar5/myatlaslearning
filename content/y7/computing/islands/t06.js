@@ -1,0 +1,74 @@
+// content/y7/computing/islands/t06.js — Year 7 Computing Topic 6: Online Safety & Digital Citizenship
+// Flashcards, question banks and lessons. All original content.
+
+FLASHCARDS.push(
+  {id:"c7fc-06-1-1", islandId:"c7i-06-1", front:"What makes a password strong?",
+   back:"It is long (12+ characters), uses a mix of upper and lower case letters, numbers and symbols, is hard to guess (no names or birthdays) and is unique to each account.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-1-2", islandId:"c7i-06-1", front:"What is two-factor authentication (2FA)?",
+   back:"A security method that needs two proofs of identity - for example your password plus a code sent to your phone - so a stolen password alone is not enough.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-1-3", islandId:"c7i-06-1", front:"Why should you not reuse passwords?",
+   back:"If one website is hacked and your password leaks, criminals will try it on your other accounts. A different password for each account limits the damage.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-1-4", islandId:"c7i-06-1", front:"What is a passphrase?",
+   back:"A password made of several random words, e.g. river-Mango-boots-83. It is long and memorable but hard to guess.", difficulty:2, category:"concept"},
+  {id:"c7fc-06-2-1", islandId:"c7i-06-2", front:"What is phishing?",
+   back:"Phishing is a scam where criminals send fake messages pretending to be a trusted organisation, to trick you into giving away personal details or clicking a harmful link.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-2-2", islandId:"c7i-06-2", front:"What is malware?",
+   back:"Malware (malicious software) is any software created to harm a computer or steal data, e.g. viruses, worms, trojans, spyware and ransomware.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-2-3", islandId:"c7i-06-2", front:"What does a firewall do?",
+   back:"A firewall monitors the data going into and out of a device or network and blocks anything suspicious or unauthorised.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-2-4", islandId:"c7i-06-2", front:"What is ransomware?",
+   back:"Ransomware is malware that locks or encrypts your files and demands payment (a ransom) to unlock them. Keeping backups helps protect you.", difficulty:2, category:"concept"},
+  {id:"c7fc-06-3-1", islandId:"c7i-06-3", front:"What is a digital footprint?",
+   back:"The trail of data you leave behind online - posts, photos, comments and searches. It can be seen by others and may last a very long time.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-3-2", islandId:"c7i-06-3", front:"What is copyright?",
+   back:"The legal right of a creator to control how their work is copied, shared and used. Using it without permission can be illegal.", difficulty:1, category:"definition"},
+  {id:"c7fc-06-3-3", islandId:"c7i-06-3", front:"What is a Creative Commons licence?",
+   back:"A licence that lets creators allow others to use their work under certain conditions, such as giving credit. It makes legal sharing easier.", difficulty:2, category:"concept"},
+  {id:"c7fc-06-3-4", islandId:"c7i-06-3", front:"What should you do if you are being cyberbullied?",
+   back:"Do not reply, save evidence, block the person, report it on the platform and tell a trusted adult.", difficulty:1, category:"definition"}
+);
+
+Object.assign(QUESTIONS, {
+  "c7i-06-1": [
+    {q:"Which is the strongest password?", opts:["12345678", "Maya2012", "river-Mango-boots-83!", "password"], c:2, e:"It is long, mixed and not guessable."},
+    {q:"Which password is the weakest?", opts:["password123", "Zx5!vB8@nQ4w", "T7#kq!rW9m2Lp", "blue-Horse-9-lamps"], c:0, e:"It is a very common, easily guessed password."},
+    {q:"What does 2FA stand for?", opts:["Total fast access", "Twice-found antivirus", "Two-file access", "Two-factor authentication"], c:3, e:"Two proofs of identity are used."},
+    {q:"Which is an example of a second factor in 2FA?", opts:["A code sent to your phone", "Your username", "Your first name", "Your email address"], c:0, e:"A one-time code proves you have your phone."},
+    {q:"Why should each account have a different password?", opts:["If one is leaked, your other accounts stay safe", "It makes the site faster", "It is a rule of the internet", "It uses less memory"], c:0, e:"Reuse allows attackers to access many accounts."},
+    {q:"Which should you NOT include in a password?", opts:["Your birthday and pet's name", "Several unrelated words", "A mix of capital letters", "Random symbols"], c:0, e:"Personal details are easy to guess."},
+    {q:"Who should you share your password with?", opts:["Nobody (except maybe a trusted parent or carer)", "Anyone who asks", "A friend you met online", "Your whole class"], c:0, e:"Passwords should be kept private."},
+    {q:"What is a password manager?", opts:["A program that stores and fills in strong passwords for you securely", "A virus", "A type of keyboard", "A person who guesses passwords"], c:0, e:"It helps you use unique passwords."},
+    {q:"Why is a longer password usually stronger?", opts:["There are many more possible combinations to guess", "It loads faster", "It is easier to type", "It uses less storage"], c:0, e:"Every extra character multiplies the number of possibilities.", depth:"greater-depth"},
+    {q:"An attacker steals your password but you have 2FA turned on. What is likely to happen?", opts:["They are blocked because they do not have the second factor", "They can still log in easily", "Your password is changed to 1234", "Your account is deleted"], c:0, e:"The extra code protects the account.", depth:"greater-depth"}
+  ],
+  "c7i-06-2": [
+    {q:"What is phishing?", opts:["A type of hardware", "A game", "Fake messages that trick you into giving away information", "A way to speed up the internet"], c:2, e:"Phishing pretends to be a trustworthy sender."},
+    {q:"Which is a warning sign of a phishing email?", opts:["A personal greeting from a family member", "A message from a known friend about homework", "A newsletter you signed up to", "Urgent threats and spelling mistakes"], c:3, e:"Urgency and errors are red flags."},
+    {q:"What does malware mean?", opts:["A website", "A fast processor", "A type of memory", "Software designed to cause harm"], c:3, e:"Malicious software."},
+    {q:"Which type of malware locks your files and demands money?", opts:["Spyware", "A firewall", "A packet", "Ransomware"], c:3, e:"Ransomware demands a ransom."},
+    {q:"Which type of malware secretly watches what you do?", opts:["Ransomware", "Spyware", "Antivirus", "A router"], c:1, e:"Spyware gathers information secretly."},
+    {q:"What should you do with a suspicious email asking for your password?", opts:["Do not click; report and delete it", "Click the link to check", "Forward it to all your friends", "Reply with your password"], c:0, e:"Never give details on request."},
+    {q:"What does antivirus software do?", opts:["Detects and removes malware", "Speeds up the CPU", "Increases storage", "Makes packets smaller"], c:0, e:"It scans for malicious software."},
+    {q:"Why should you keep your software updated?", opts:["It deletes your files", "It disconnects the internet", "It changes the colour", "Updates fix security weaknesses"], c:3, e:"Patches close known vulnerabilities."},
+    {q:"Which malware spreads by itself across a network without needing a file to be opened?", opts:["A trojan", "Spyware", "A worm", "Ransomware"], c:2, e:"Worms self-replicate across networks.", depth:"greater-depth"},
+    {q:"Why is keeping regular backups a good defence against ransomware?", opts:["You can restore your files without paying", "It deletes the malware automatically", "It makes the CPU faster", "It stops the email arriving"], c:0, e:"A clean backup means the ransom is not needed.", depth:"greater-depth"}
+  ],
+  "c7i-06-3": [
+    {q:"Which of these is personal information you should keep private?", opts:["The weather today", "Your home address", "Your favourite colour", "A film you like"], c:1, e:"Addresses can be used to find you."},
+    {q:"What is a digital footprint?", opts:["The size of your screen", "A type of shoe", "The record of what you do and post online", "A USB device"], c:2, e:"Your online activity leaves traces."},
+    {q:"What is copyright?", opts:["A type of password", "A kind of software bug", "A browser feature", "A creator's legal right to control the use of their work"], c:3, e:"Copyright protects creators."},
+    {q:"You find a photo online. What should you check before using it in a school website?", opts:["Whether you have permission or a suitable licence", "If it is colourful", "If it has a border", "If it is large"], c:0, e:"You need permission to use copyrighted work."},
+    {q:"What is cyberbullying?", opts:["Using technology to hurt or upset someone", "Writing code", "Fixing a router", "A type of computer game"], c:0, e:"It happens through messages, posts and games."},
+    {q:"What is the best first step if someone sends you unkind messages?", opts:["Do not reply, save evidence and tell a trusted adult", "Delete your account without telling anyone", "Reply with insults", "Post the messages publicly"], c:0, e:"Keep evidence and get support."},
+    {q:"Which setting helps control who can see your posts?", opts:["Volume", "Screen brightness", "Privacy settings", "Wallpaper"], c:2, e:"Privacy settings limit your audience."},
+    {q:"What does \"think before you post\" mean?", opts:["Consider who might see it now and in the future", "Post as fast as possible", "Post without reading it", "Only post at night"], c:0, e:"Posts can be shared and are hard to remove."},
+    {q:"Why is it risky to share your location in a public post?", opts:["It slows your internet", "Strangers could work out where you are", "It uses more storage", "It breaks copyright"], c:1, e:"Location sharing can put you at risk.", depth:"greater-depth"},
+    {q:"A classmate copies a whole article from a website into their homework and says it is their own work. Which two problems does this cause?", opts:["There is no problem", "It breaks copyright and is plagiarism", "It makes the file too small and too fast", "It is only a spelling problem"], c:1, e:"Passing off someone's work as your own is plagiarism and may break copyright.", depth:"greater-depth"}
+  ]
+});
+
+Object.assign(LESSONS, {
+  "c7i-06-1": "<h2>Passwords &amp; Account Security</h2>\n<p>A <strong>password</strong> protects your accounts from being used by someone else. A strong password is:</p>\n<ul><li><strong>Long</strong> - at least 12 characters is a good target.</li><li><strong>Mixed</strong> - uses upper and lower case letters, numbers and symbols.</li><li><strong>Unpredictable</strong> - not your name, birthday, pet or common words like \"password123\".</li><li><strong>Unique</strong> - a different password for every account.</li></ul>\n<p>A good trick is a <strong>passphrase</strong>: several random words joined together, such as <em>purple-Tiger-skates-42</em>. It is long and easy for you to remember but hard to guess.</p>\n<p><strong>Two-factor authentication (2FA)</strong> asks for something extra after the password, such as a code sent to your phone. Even if someone steals your password, they cannot get in without the second factor. A <strong>password manager</strong> can store lots of unique passwords safely.</p>\n<h3>Worked example</h3>\n<p>\"Maya2012\" is weak (name + year, short). \"river-Mango-boots-83!\" is much stronger: long, mixed and not guessable.</p>\n<h3>Common mistake</h3>\n<p>Reusing one password everywhere. If one site is hacked, criminals try that password on all your other accounts.</p>",
+  "c7i-06-2": "<h2>Scams, Phishing &amp; Malware</h2>\n<p><strong>Phishing</strong> is when criminals send fake emails, texts or messages that pretend to be from a trusted company, trying to trick you into revealing passwords or personal information or clicking a harmful link. Warning signs:</p>\n<ul><li>Urgent threats (\"Your account will be closed in 1 hour!\")</li><li>Spelling and grammar mistakes</li><li>An unfamiliar or odd sender address or link</li><li>Offers that seem too good to be true</li><li>Requests for passwords or bank details</li></ul>\n<p><strong>Malware</strong> (malicious software) is software designed to cause harm. Types include <strong>viruses</strong> (attach to files and spread), <strong>worms</strong> (spread by themselves across networks), <strong>trojans</strong> (pretend to be useful programs), <strong>spyware</strong> (secretly watches what you do) and <strong>ransomware</strong> (locks your files and demands payment).</p>\n<p>How to protect yourself: install <strong>antivirus</strong> software, use a <strong>firewall</strong> (which checks traffic entering and leaving your device), keep software <strong>updated</strong>, <strong>back up</strong> your files and think before you click.</p>\n<h3>Worked example</h3>\n<p>An email says \"You've won a free phone! Click here now!\" from \"prizes@fr33-gifts.biz\". It is urgent, too good to be true and from a strange address - it is <strong>phishing</strong>. Don't click; report and delete it.</p>\n<h3>Common mistake</h3>\n<p>Thinking \"I'll just have a quick look at the link\". Even clicking can install malware.</p>",
+  "c7i-06-3": "<h2>Privacy, Copyright &amp; Respect Online</h2>\n<p><strong>Personal information</strong> includes your full name, address, school, phone number, passwords, photos and location. Once something is posted online it can be copied and shared, and it can be very hard to remove. Everything you do online leaves a <strong>digital footprint</strong> that can be seen by others, now and in the future.</p>\n<p>Ways to protect your privacy: use <strong>privacy settings</strong>, only accept friends you know in real life, never share your location or school publicly, and <strong>think before you post</strong>.</p>\n<p><strong>Copyright</strong> is the legal right of a creator to control how their work (music, films, photos, writing, software) is used. Copying or sharing it without permission can be illegal. You can use work that has a <strong>Creative Commons</strong> licence, as long as you follow its rules and credit the creator.</p>\n<p><strong>Cyberbullying</strong> is using technology to hurt or upset someone. If you see or experience it: don't reply, <strong>save evidence</strong> (screenshots), <strong>block</strong> the person, <strong>report</strong> it on the platform and <strong>tell a trusted adult</strong>.</p>\n<h3>Worked example</h3>\n<p>You want a photo for a school project. Instead of copying one from a search, you find one with a Creative Commons licence and add a credit to the photographer.</p>\n<h3>Common mistake</h3>\n<p>\"It's online so it's free to use.\" Most online content is still protected by copyright.</p>"
+});

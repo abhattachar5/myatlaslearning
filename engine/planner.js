@@ -11,17 +11,25 @@
 
   var SUBJECT_COLORS = {
     math: '#3b82f6', english: '#f59e0b', science: '#6366f1',
-    history: '#a855f7', geography: '#0d9488'
+    history: '#a855f7', geography: '#0d9488', computing: '#0ea5e9'
   };
   var SUBJECT_EMOJIS = {
     math: '📐', english: '📖', science: '🔬',
-    history: '⚔️', geography: '🗺️'
+    history: '⚔️', geography: '🗺️', computing: '💻'
   };
   var SUBJECT_NAMES = {
     math: 'Mathematics', english: 'English', science: 'Science',
-    history: 'History', geography: 'Geography'
+    history: 'History', geography: 'Geography', computing: 'Computing'
   };
-  var SUBJECT_IDS = ['math', 'english', 'science', 'history', 'geography'];
+  // Core subjects every year has; Computing is added only for years that define computing topics
+  // (so older years show no empty Computing row). SUBJECT_IDS is a live view of the active set.
+  var CORE_SUBJECT_IDS = ['math', 'english', 'science', 'history', 'geography'];
+  function activeSubjectIds() {
+    var u = (typeof getUser === 'function') ? getUser() : null;
+    var yr = (u && u.year) ? u.year : 'Year 7';
+    var has = (typeof Atlas !== 'undefined' && Atlas.yearTopics) && Atlas.yearTopics('computing', yr).length > 0;
+    return has ? CORE_SUBJECT_IDS.concat(['computing']) : CORE_SUBJECT_IDS.slice();
+  }
 
   // ── Topological Sort (Kahn's algorithm, topic-clustered) ─────────────────
   // Returns islands in prerequisite-safe order within a subject.
@@ -101,7 +109,7 @@
     var user = getUser();
     var year = (user && user.year) ? user.year : 'Year 7';
     var queues = {};
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       var islands = CURRICULUM.filter(function (i) {
         return i.subjectId === sid && (i.yearGroup || 'Year 7') === year;
       });
@@ -150,8 +158,8 @@
     var weekMap = {};
 
     // Math & English: even spread independently
-    ['math', 'english'].forEach(function (sid) {
-      var queue = queues[sid];
+    ['math', 'english', 'computing'].forEach(function (sid) {
+      var queue = queues[sid] || [];
       var n = queue.length;
       for (var i = 0; i < n; i++) {
         var w = Math.floor(i * totalWeeks / n) + 1;
@@ -532,7 +540,7 @@
 
     // Compute gate status for each subject
     var gateStatuses = {};
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       gateStatuses[sid] = getSubjectGateStatus(sid);
     });
 
@@ -540,7 +548,7 @@
     var totalItems = 0;
     var doneItems = 0;
 
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       var queue = buildSubjectQueues()[sid];
       var n = queue.length;
       if (n === 0) return;
@@ -698,10 +706,11 @@
       english:   Atlas.yearTopics('english', year),
       science:   Atlas.yearTopics('science', year),
       history:   Atlas.yearTopics('history', year),
-      geography: Atlas.yearTopics('geography', year)
+      geography: Atlas.yearTopics('geography', year),
+      computing: Atlas.yearTopics('computing', year)
     };
 
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       var islands = CURRICULUM.filter(function (i) {
         return i.subjectId === sid && (i.yearGroup || 'Year 7') === year;
       });
@@ -765,7 +774,7 @@
     var currentWeek = getCurrentWeekNumber();
     var subjects = [];
 
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       var queue = queues[sid];
       var n = queue.length;
       if (n === 0) return;
@@ -852,10 +861,10 @@
     var weekData = {};
     for (var w = 1; w <= totalWeeks; w++) {
       weekData[w] = {};
-      SUBJECT_IDS.forEach(function (sid) { weekData[w][sid] = []; });
+      activeSubjectIds().forEach(function (sid) { weekData[w][sid] = []; });
     }
 
-    SUBJECT_IDS.forEach(function (sid) {
+    activeSubjectIds().forEach(function (sid) {
       var queue = queues[sid];
       if (queue.length === 0) return;
 
@@ -979,7 +988,7 @@
 
     return {
       weeks: weeks, totalWeeks: totalWeeks,
-      currentWeek: currentWeek, subjectIds: SUBJECT_IDS
+      currentWeek: currentWeek, subjectIds: activeSubjectIds()
     };
   }
 
@@ -1112,7 +1121,7 @@
     SUBJECT_COLORS: SUBJECT_COLORS,
     SUBJECT_EMOJIS: SUBJECT_EMOJIS,
     SUBJECT_NAMES: SUBJECT_NAMES,
-    SUBJECT_IDS: SUBJECT_IDS
+    get SUBJECT_IDS() { return activeSubjectIds(); }
   };
 
 })();

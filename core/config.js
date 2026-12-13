@@ -3,7 +3,7 @@
 var CONFIG = {
   years:    ['y7', 'y8', 'y9', 'y10', 'y11'],
   active:   ['y7', 'y8', 'y9', 'y10', 'y11'],   // all five years live (every subject); Y7 loads first so Y8 reuse resolves
-  subjects: ['math', 'english', 'science', 'history', 'geography', 'comprehension'],
+  subjects: ['math', 'english', 'science', 'history', 'geography', 'computing', 'comprehension'],
 
   // Prerequisite gating (DEF-004/005). When true, an island stays locked until
   // its prerequisites are completed (Proficient or better) and a topic test stays
@@ -21,7 +21,7 @@ var CONFIG = {
   // Human-friendly labels
   yearLabel:    { y7: 'Year 7', y8: 'Year 8', y9: 'Year 9', y10: 'Year 10', y11: 'Year 11' },
   subjectLabel: { math: 'Mathematics', english: 'English', science: 'Science',
-                  history: 'History', geography: 'Geography', comprehension: 'Comprehension' },
+                  history: 'History', geography: 'Geography', computing: 'Computing', comprehension: 'Comprehension' },
 
   // ── Year-aware content sources (the single place pages/planner resolve "which
   // year's content?"). Adding a year = add a block here (+ its content + manifest).
@@ -34,7 +34,8 @@ var CONFIG = {
         english:   function () { return typeof ENGLISH_TOPICS    !== 'undefined' ? ENGLISH_TOPICS    : []; },
         science:   function () { return typeof SCIENCE_Y7_TOPICS !== 'undefined' ? SCIENCE_Y7_TOPICS : []; },
         history:   function () { return typeof HISTORY_TOPICS    !== 'undefined' ? HISTORY_TOPICS    : []; },
-        geography: function () { return typeof GEOGRAPHY_TOPICS  !== 'undefined' ? GEOGRAPHY_TOPICS  : []; }
+        geography: function () { return typeof GEOGRAPHY_TOPICS  !== 'undefined' ? GEOGRAPHY_TOPICS  : []; },
+        computing: function () { return typeof COMPUTING_TOPICS_Y7 !== 'undefined' ? COMPUTING_TOPICS_Y7 : []; }
       },
       passages:             function () { return typeof COMPREHENSION_PASSAGES !== 'undefined' ? COMPREHENSION_PASSAGES : []; },
       comprehensionTopicId: 'et-04',
