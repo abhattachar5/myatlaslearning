@@ -759,6 +759,9 @@ p { font-size: .9375rem; color: var(--text-2); line-height: 1.7; }
 
 /* Lesson diagrams */
 .lesson-diagram { margin: 20px 0; text-align: center; }
+.lesson-table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: .875rem; }
+.lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; color: var(--text-2); }
+.lesson-table th { background: var(--surface2); color: var(--text); font-weight: 700; }
 .lesson-diagram-inner { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; cursor: pointer; transition: box-shadow .2s, transform .15s; max-width: 100%; }
 .lesson-diagram-inner:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); transform: scale(1.02); }
 .lesson-diagram-inner svg { width: 100%; height: auto; max-height: 240px; display: block; }

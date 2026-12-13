@@ -21,7 +21,7 @@ var MANIFEST = (function () {
   function xFiles(base, a, b) { var o = []; for (var i = a; i <= b; i++) o.push(base + 'x' + pad2(i) + '.js'); return o; }   // expansion banks — load AFTER the matching tNN.js
 
   var engine   = ['engine/test-generator.js'];                                // test-only (declares TEST_GENERATORS)
-  var diagrams = ['diagrams/science.js', 'diagrams/math.js', 'diagrams/geography.js', 'diagrams/y7-math.js', 'diagrams/y9-math.js', 'diagrams/y10-math.js', 'diagrams/y11-math.js'];
+  var diagrams = ['diagrams/science.js', 'diagrams/math.js', 'diagrams/geography.js', 'diagrams/y7-math.js', 'diagrams/y9-math.js', 'diagrams/y10-math.js', 'diagrams/y11-math.js', 'diagrams/computing.js'];
 
   var content = {
 
