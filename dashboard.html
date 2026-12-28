@@ -424,7 +424,15 @@ function renderHeroBanner() {
 
   // Subtitle
   let subtitle = 'Start your first lesson';
-  if (nextTask === 'flashcards') subtitle = "You've finished the lesson — try the flashcards next";
+  const p = getIslandProgress(island.id);
+  const cards = FLASHCARDS.filter(f => f.islandId === island.id);
+  const learned = cards.filter(c => p.flashcardsLearned.includes(c.id)).length;
+  const qs = QUESTIONS[island.id] || [];
+  const quizPassed = qs.length === 0 || p.quizBestScore >= Math.ceil(qs.length * 0.7);
+
+  if (nextTask === 'flashcards' && (learned > 0 || p.quizAttempts > 0))
+    subtitle = `${learned} of ${cards.length} flashcards marked “Got It!” — finish the rest`;
+  else if (nextTask === 'flashcards') subtitle = "You've finished the lesson — try the flashcards next";
   else if (nextTask === 'quiz') subtitle = 'Flashcards done — time for the quiz';
   else if (nextTask === 'complete') subtitle = 'All done — review anytime';
   else if (status > 0) subtitle = 'Continue the lesson';
@@ -437,9 +445,9 @@ function renderHeroBanner() {
 
   // Dots (lesson / flashcards / quiz)
   const dotStates = [
-    status >= 1,
-    nextTask === 'quiz' || nextTask === 'complete',
-    nextTask === 'complete'
+    p.lessonViewed,
+    learned === cards.length,
+    quizPassed
   ];
   document.getElementById('hero-dots').innerHTML = dotStates.map(done =>
     '<span class="hero-dot' + (done ? ' filled' : '') + '"></span>'

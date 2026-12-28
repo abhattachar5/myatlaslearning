@@ -18,7 +18,7 @@ export default async (req, context) => {
   }
 
   try {
-    const store = getStore("user-progress");
+    const store = getStore({ name: "user-progress", consistency: "strong" });
     const data = await store.get(`user_${userId}`, { type: "json" });
 
     if (!data) {
