@@ -334,8 +334,8 @@ Object.assign(QUESTIONS, {
         var base = randInt(2, 4);
         var pow4 = base * base * base * base;
         var pow3 = base * base * base;
-        var ans = pow4 - pow3;
-        var opts = buildOpts(ans, [pow4 + pow3, pow4 - pow3 - 2 * pow3, pow3 - pow4]);
+        var ans = pow4 + pow3;
+        var opts = buildOpts(ans, [pow4 - pow3, pow3 - pow4, -(pow4 + pow3)]);
         return { q: 'The expression (−' + base + ')⁴ − (−' + base + ')³ equals:',
                  opts: opts, c: 0,
                  e: '(−' + base + ')⁴=' + pow4 + '. (−' + base + ')³=−' + pow3 + '. ' + pow4 + '−(−' + pow3 + ')=' + pow4 + '+' + pow3 + '=' + ans + '.' };
