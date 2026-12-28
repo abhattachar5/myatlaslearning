@@ -39,7 +39,7 @@ export default async (req, context) => {
 
   try {
     const body = await req.json();
-    const store = getStore("user-progress");
+    const store = getStore({ name: "user-progress", consistency: "strong" });
     const existing = await store.get(`user_${userId}`, { type: "json" });
 
     let merged;

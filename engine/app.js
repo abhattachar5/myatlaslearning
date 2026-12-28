@@ -203,7 +203,10 @@ async function syncOnLoad() {
   try {
     if (!localStorage.getItem(SYNC_DIRTY_KEY)) {
       var d = await loadProgressFromServer();
-      if (!d || !d.updatedAt || d.updatedAt === localStorage.getItem(SYNC_BASE_KEY)) return;
+      // Only take a copy that is NEWER than the one we last saw. An older one
+      // (a lagging read) would wipe the work just done on this device.
+      var base = localStorage.getItem(SYNC_BASE_KEY);
+      if (!d || !d.updatedAt || (base && d.updatedAt <= base)) return;
       if (seq === _syncSeq) { applyServerData(d); changed = true; }
     }
     if (!changed) {
