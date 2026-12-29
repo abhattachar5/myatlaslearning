@@ -122,8 +122,8 @@ function _buildIslandPools(topicIslands, want) {
       if (q.depth === 'greater-depth') gd.push(q); else med.push(q);
     }
     if (!med.length && !gd.length) continue;
-    shuffle(med);
-    shuffle(gd);
+    shuffleInPlace(med);
+    shuffleInPlace(gd);
     pools.push({ med: med, gd: gd, size: med.length + gd.length });
   }
   return pools;
@@ -199,14 +199,14 @@ function generateTopicTest(topicId, topicIslands, opts) {
     for (var m = 0; m < medCount; m++) picked.push(pool.med[m]);
     for (var d = 0; d < gdCount; d++) picked.push(pool.gd[d]);
 
-    shuffle(picked);
+    shuffleInPlace(picked);
     for (var p = 0; p < picked.length; p++) picked[p] = shuffleOptions(picked[p]);
     allQuestions = allQuestions.concat(picked);
   }
 
   // Final safety cap
   if (allQuestions.length > MAX_QUESTIONS) {
-    shuffle(allQuestions);
+    shuffleInPlace(allQuestions);
     allQuestions = allQuestions.slice(0, MAX_QUESTIONS);
   }
 
@@ -230,31 +230,45 @@ function generateExam(subjectId, opts) {
     Atlas.everyTopic().forEach(function (t) { topicNames[t.id] = t.name; });
   }
 
-  var perTopic = Math.max(1, Math.ceil(maxQuestions / topicIds.length));
-  var all = [];
+  // Draw a wide sample from each topic, not just the few it will contribute: asking
+  // generateTopicTest() for one question per subtopic only ever yields medium ones.
   var byTopic = [];
   topicIds.forEach(function (tid) {
     var islands = CURRICULUM.filter(function (i) { return i.topicId === tid; });
-    var qs = generateTopicTest(tid, islands, { maxQuestions: perTopic + 2, difficulty: difficulty });
+    var qs = generateTopicTest(tid, islands, { maxQuestions: Math.max(25, maxQuestions), difficulty: difficulty });
     qs.forEach(function (q) { q.topicId = tid; q.topicName = topicNames[tid] || tid; });
-    shuffle(qs);
-    byTopic.push(qs);
+    shuffleInPlace(qs);
+    if (qs.length) byTopic.push(qs);
   });
-  // Pick round-robin across topics so EVERY mastered topic is represented (a plain
-  // shuffle-then-slice could drop whole topics, e.g. Algebra), then shuffle the order.
-  var round = 0, picked = true;
-  while (all.length < maxQuestions && picked) {
-    picked = false;
-    for (var t = 0; t < byTopic.length && all.length < maxQuestions; t++) {
-      if (round < byTopic[t].length) { all.push(byTopic[t][round]); picked = true; }
+  // Shuffled so that no topic is always first in line for the harder questions.
+  shuffleInPlace(byTopic);
+
+  // Pick round-robin across topics so EVERY mastered topic is represented, holding
+  // the whole paper to the same difficulty mix a topic test uses.
+  var gdShare = difficulty === 'foundation' ? 0 : (difficulty === 'higher' ? 1 : 0.4);
+  var gdWanted = Math.round(maxQuestions * gdShare);
+  var all = [], gdPicked = 0, turn = 0, empty = 0;
+  while (all.length < maxQuestions && empty < byTopic.length) {
+    var queue = byTopic[turn++ % byTopic.length];
+    if (!queue.length) { empty++; continue; }
+    empty = 0;
+    // Spread the greater-depth picks evenly through the selection.
+    var wantGd = gdPicked < Math.round((all.length + 1) * gdWanted / maxQuestions);
+    var at = 0;
+    for (var i = 0; i < queue.length; i++) {
+      if ((queue[i].depth === 'greater-depth') === wantGd) { at = i; break; }
     }
-    round++;
+    var q = queue.splice(at, 1)[0];
+    if (q.depth === 'greater-depth') gdPicked++;
+    all.push(q);
   }
-  shuffle(all);
+  shuffleInPlace(all);
   return all;
 }
 
-function shuffle(arr) {
+// Deliberately not called shuffle(): engine/app.js loads later and declares a global
+// shuffle() that returns a copy, which would silently replace this one.
+function shuffleInPlace(arr) {
   for (var i = arr.length - 1; i > 0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
     var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
@@ -264,7 +278,7 @@ function shuffle(arr) {
 function shuffleOptions(q) {
   var indices = [];
   for (var i = 0; i < q.opts.length; i++) indices.push(i);
-  shuffle(indices);
+  shuffleInPlace(indices);
   var newOpts = [];
   if (Array.isArray(q.c)) {
     var newC = [];
@@ -383,7 +397,7 @@ TEST_GENERATORS["mi-01-1"] = [
     var opts = [ansStr, wrong1, wrong2, wrong3];
     // Display in pseudo-random order using shuffle (not Math.random()-0.5)
     var display = picked.slice();
-    shuffle(display);
+    shuffleInPlace(display);
     return { q: 'Put these in order from smallest to largest: ' + display.map(_commas).join(', '),
              opts: opts, c: 0,
              e: 'Compare digits from the left. The correct order is ' + ansStr + '.' };
@@ -604,7 +618,7 @@ TEST_GENERATORS["mi-01-3"] = [
     var invalidOptions = ['IIII','VV','LL','DD','IC','IL','XM','VX'];
     var pick = _pickFrom(invalidOptions);
     var validOpts = ['XIV','XLII','MCML','CDXC'];
-    shuffle(validOpts);
+    shuffleInPlace(validOpts);
     var opts = [pick, validOpts[0], validOpts[1], validOpts[2]];
     // swap correct to position 0
     return { q: 'Which of these is NOT a valid Roman numeral?', opts: opts, c: 0,
@@ -1341,7 +1355,7 @@ TEST_GENERATORS["mi-04-2"] = [
     var options = [[12,'2² × 3'],[18,'2 × 3²'],[20,'2² × 5'],[24,'2³ × 3'],[36,'2² × 3²'],[40,'2³ × 5'],[45,'3² × 5'],[50,'2 × 5²']];
     var pick = _pickFrom(options);
     var wrong = options.filter(function(o) { return o[0] !== pick[0]; });
-    shuffle(wrong);
+    shuffleInPlace(wrong);
     var opts = [pick[1], wrong[0][1], wrong[1][1], wrong[2][1]];
     return { q: 'Write ' + pick[0] + ' as a product of prime factors in index form.', opts: opts, c: 0,
              e: 'Using a factor tree: ' + pick[0] + ' = ' + pick[1] + '.' };

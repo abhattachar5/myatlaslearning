@@ -33,7 +33,7 @@
         if (q.depth === 'greater-depth') gd.push(q); else med.push(q);
       }
     }
-    if (typeof shuffle === 'function') { shuffle(med); shuffle(gd); }
+    if (typeof shuffleInPlace === 'function') { shuffleInPlace(med); shuffleInPlace(gd); }
     return { med: med, gd: gd };
   }
 
