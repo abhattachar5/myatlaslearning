@@ -421,7 +421,8 @@
       questions = generateExam(assignment.subjectId, {
         topicIds: assignment.snapshotTopicIds || [],
         maxQuestions: qn,
-        difficulty: diff
+        difficulty: diff,
+        hardShare: Atlas.getHardShare()
       });
       total = questions.length;
       answers = new Array(total).fill(-1);

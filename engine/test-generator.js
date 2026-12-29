@@ -235,7 +235,7 @@ function generateExam(subjectId, opts) {
   var byTopic = [];
   topicIds.forEach(function (tid) {
     var islands = CURRICULUM.filter(function (i) { return i.topicId === tid; });
-    var qs = generateTopicTest(tid, islands, { maxQuestions: Math.max(25, maxQuestions), difficulty: difficulty });
+    var qs = generateTopicTest(tid, islands, { maxQuestions: 200, difficulty: difficulty });
     qs.forEach(function (q) { q.topicId = tid; q.topicName = topicNames[tid] || tid; });
     shuffleInPlace(qs);
     if (qs.length) byTopic.push(qs);
@@ -244,8 +244,8 @@ function generateExam(subjectId, opts) {
   shuffleInPlace(byTopic);
 
   // Pick round-robin across topics so EVERY mastered topic is represented, holding
-  // the whole paper to the same difficulty mix a topic test uses.
-  var gdShare = difficulty === 'foundation' ? 0 : (difficulty === 'higher' ? 1 : 0.4);
+  // the whole paper to the requested share of greater-depth questions.
+  var gdShare = difficulty === 'foundation' ? 0 : (difficulty === 'higher' ? 1 : (opts.hardShare || 40) / 100);
   var gdWanted = Math.round(maxQuestions * gdShare);
   var all = [], gdPicked = 0, turn = 0, empty = 0;
   while (all.length < maxQuestions && empty < byTopic.length) {

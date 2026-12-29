@@ -86,6 +86,25 @@ var Atlas = (function () {
       localStorage.setItem('sm_active_profile', JSON.stringify(p));
     } catch (e) {}
   }
+  // Parent-set percentage of greater-depth questions in a mock exam.
+  function clampHardShare(n) {
+    n = parseInt(n, 10);
+    return isNaN(n) ? 40 : Math.min(80, Math.max(40, n));
+  }
+  function getHardShare() {
+    try {
+      var p = JSON.parse(localStorage.getItem('sm_active_profile') || 'null');
+      return clampHardShare(p && p.hardShare);
+    } catch (e) { return 40; }
+  }
+  function setHardShare(n) {
+    try {
+      var p = JSON.parse(localStorage.getItem('sm_active_profile') || 'null');
+      if (!p) return;
+      p.hardShare = clampHardShare(n);
+      localStorage.setItem('sm_active_profile', JSON.stringify(p));
+    } catch (e) {}
+  }
   // A Foundation student cannot access Higher-only islands; everyone else can.
   function tierAllows(island) {
     return getExamTier() === 'higher' || !isHigherOnly(island);
@@ -168,6 +187,8 @@ var Atlas = (function () {
     getExamTier: getExamTier,
     setExamTier: setExamTier,
     tierAllows: tierAllows,
+    getHardShare: getHardShare,
+    setHardShare: setHardShare,
 
     // ── GCSE grade banding (shared with exam.html) ────────────────────────
     isGcseYear: isGcseYear,

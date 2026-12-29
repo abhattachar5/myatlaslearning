@@ -155,6 +155,11 @@
             </div>
           </div>
           <div class="card" style="margin-top:14px">
+            <label class="lbl" for="hard-share">Harder questions in mock exams <span id="hard-share-out" style="color:#6366f1;font-weight:800">40%</span></label>
+            <input id="hard-share" type="range" min="40" max="80" step="10" value="40" style="width:100%;accent-color:#6366f1" oninput="document.getElementById('hard-share-out').textContent=this.value+'%'" onchange="saveHardShare(this.value)">
+            <p class="muted" style="margin:6px 0 0">Applies to Maths, Science, History, Geography and Computing mocks, including ones your child starts. Some subjects have few or no harder questions yet, so their papers fall below this. Foundation-tier papers don't include them.</p>
+          </div>
+          <div class="card" style="margin-top:14px">
             <div class="lbl">Currently assigned</div>
             <div id="assign-list"><p class="muted" style="margin:0">No homework or exams assigned yet.</p></div>
           </div>
@@ -341,6 +346,9 @@
 
     // ── Render ──────────────────────────────────────────────────────────────────
     function renderZone() {
+      var hs = Atlas.getHardShare();
+      document.getElementById('hard-share').value = hs;
+      document.getElementById('hard-share-out').textContent = hs + '%';
       var p = getUser() || {};
       var initial = (p.name || '?').charAt(0).toUpperCase();
       document.getElementById('cav').textContent = initial;
@@ -758,6 +766,11 @@
         return '<button class="btn ' + (s.id === ebSubject ? 'btn-primary' : 'btn-ghost') + '" data-sid="' + s.id + '" onclick="ebSelectSubject(\'' + s.id + '\')">' + s.label + ' <span style="opacity:.7">(' + n + ')</span></button>';
       }).join('');
       ebRefresh();
+    }
+    function saveHardShare(v) {
+      Atlas.setHardShare(v);
+      syncProgressToServer();
+      if (typeof showToast === 'function') showToast('Mock exams will use ' + Atlas.getHardShare() + '% harder questions', 'success');
     }
     function closeExamBuilder() {
       document.getElementById('exam-builder').style.display = 'none';

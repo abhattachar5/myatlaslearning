@@ -62,6 +62,7 @@ export default async (req, context) => {
         comprehension: body.comprehension || {},
         yearHistory: body.yearHistory || [],
         parentPin: body.parentPin || "",
+        hardShare: body.hardShare || null,
         assignments: Array.isArray(body.assignments) ? body.assignments : [],
         activeDays: Array.isArray(body.activeDays) ? body.activeDays : [],
         studyPlan: body.studyPlan || null,
@@ -87,6 +88,7 @@ export default async (req, context) => {
         // Preserve account-level fields the migrate payload doesn't carry, so a
         // returning-user login (which runs this merge) can't wipe them.
         parentPin: existing.parentPin || body.parentPin || "",
+        hardShare: existing.hardShare || body.hardShare || null,
         assignments: Array.isArray(existing.assignments) ? existing.assignments : (Array.isArray(body.assignments) ? body.assignments : []),
         activeDays: [...new Set([...(existing.activeDays || []), ...(body.activeDays || [])])],
         studyPlan: existing.studyPlan || body.studyPlan || null,
