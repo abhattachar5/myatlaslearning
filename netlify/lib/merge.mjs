@@ -91,6 +91,7 @@ export function mergeBlobs(existing, incoming) {
     preferences: existing.preferences || incoming.preferences || { theme: "light" },
     yearHistory: (existing.yearHistory && existing.yearHistory.length) ? existing.yearHistory : (incoming.yearHistory || []),
     parentPin: existing.parentPin || incoming.parentPin || "",
+    hardShare: existing.hardShare || incoming.hardShare || null,
     studyPlan: existing.studyPlan || incoming.studyPlan || null,
     // Learning progress: only ever accumulates.
     xp: Math.max(existing.xp || 0, incoming.xp || 0),

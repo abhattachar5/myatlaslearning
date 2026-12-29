@@ -114,6 +114,7 @@ function buildSyncPayload() {
     comprehension: getAllComprehension(),
     yearHistory: profile.yearHistory || [],
     parentPin: profile.parentPin || '',
+    hardShare: profile.hardShare || null,
     assignments: assignments,
     activeDays: getActiveDays(),
     studyPlan: _safeLS('sm_study_plan', null)   // DEF-002
@@ -140,7 +141,8 @@ function applyServerData(d) {
     name: d.name, parentName: d.parentName || prev.parentName || '', year: d.year || '',
     school: d.school || '', tier: d.tier || 'free', xp: d.xp || 0,
     joinDate: d.joinDate || prev.joinDate || new Date().toISOString(),
-    yearHistory: d.yearHistory || [], parentPin: d.parentPin || ''
+    yearHistory: d.yearHistory || [], parentPin: d.parentPin || '',
+    hardShare: d.hardShare || prev.hardShare || null
   }));
   localStorage.setItem('sm_progress', JSON.stringify(d.progress || {}));
   localStorage.setItem('sm_streak', String(d.streak || 0));

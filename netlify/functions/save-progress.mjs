@@ -40,6 +40,7 @@ export default async (req, context) => {
       comprehension: body.comprehension || {},
       yearHistory: body.yearHistory || [],
       parentPin: body.parentPin || "",
+      hardShare: body.hardShare || null,
       assignments: Array.isArray(body.assignments) ? body.assignments : [],
       activeDays: Array.isArray(body.activeDays) ? body.activeDays : [],
       studyPlan: body.studyPlan || null,
